@@ -45,6 +45,12 @@
             }:
     rec {
 
+      apps = levers.eachSystem (s:
+        rec
+          {
+            depmgr = levers.apps.${s}.depmgr;
+          });
+
       devShells = levers.haskellShells
         { inherit nixpkgs;
           flake = self;
@@ -56,7 +62,9 @@
       packages = levers.eachSystem (system:
         let
           pkgs = import nixpkgs { inherit system; };
-          mkHaskell = levers.mkHaskellPkg { inherit nixpkgs system; };
+          mkHaskell = levers.mkHaskellPkg { inherit nixpkgs system;
+                                            nix-deriv-srcs = "${self}/nix";
+                                          };
         in rec {
           default = brick-panes;
           brick-panes = mkHaskell "brick-panes" self {
