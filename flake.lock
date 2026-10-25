@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "brick-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790389642,
+        "narHash": "sha256-jMrC/9r7HnhSlwunMIlPG2sbeNwHdPRLntctyiHtQO8=",
+        "owner": "jtdaugherty",
+        "repo": "brick",
+        "rev": "41e389bca0852ca336d50e246c16daa453b85ddf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jtdaugherty",
+        "repo": "brick",
+        "type": "github"
+      }
+    },
     "levers": {
       "inputs": {
         "nixpkgs": [
@@ -7,16 +23,32 @@
         ]
       },
       "locked": {
-        "lastModified": 1782566967,
-        "narHash": "sha256-8GfhviRj8giYrwmsNluCQuNsy6z0oRjQJzgLBuKa9jw=",
+        "lastModified": 1793052021,
+        "narHash": "sha256-hJgTQmiGMqkC/F0z5bmDCkmTY3ebRs+oH40jfKlRCQw=",
         "owner": "kquick",
         "repo": "nix-levers",
-        "rev": "603a167b59cb89ff0f24bae89075f48554d5ee0f",
+        "rev": "fd51d798e37697c69b0379869a8a066aca74e756",
         "type": "github"
       },
       "original": {
         "owner": "kquick",
         "repo": "nix-levers",
+        "type": "github"
+      }
+    },
+    "microlens-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1758506353,
+        "narHash": "sha256-m4qQXZcHffx1OW1a6JVX3d/XzfSL9cFcTUR+O8yyFYo=",
+        "owner": "stevenfontanella",
+        "repo": "microlens",
+        "rev": "7d509d465c54dba45b182f9c60452b3b3aa71d1a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "stevenfontanella",
+        "repo": "microlens",
         "type": "github"
       }
     },
@@ -38,8 +70,78 @@
     },
     "root": {
       "inputs": {
+        "brick-src": "brick-src",
         "levers": "levers",
-        "nixpkgs": "nixpkgs"
+        "microlens-src": "microlens-src",
+        "nixpkgs": "nixpkgs",
+        "text-zipper-src": "text-zipper-src",
+        "vty-crossplatform-src": "vty-crossplatform-src",
+        "vty-src": "vty-src",
+        "vty-unix-src": "vty-unix-src"
+      }
+    },
+    "text-zipper-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1731637092,
+        "narHash": "sha256-bD+hNqYZaz6KuNm7C3yucgePLw1wZv/mHI3jADMo0Gw=",
+        "owner": "jtdaugherty",
+        "repo": "text-zipper",
+        "rev": "6738ef31e3473df2f8d7f4d221e558fa2d4ffeff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jtdaugherty",
+        "repo": "text-zipper",
+        "type": "github"
+      }
+    },
+    "vty-crossplatform-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1763854925,
+        "narHash": "sha256-DlI73qN5nu87hzydu3Fq6yTiHH0oSyA11kv1TActDeA=",
+        "owner": "jtdaugherty",
+        "repo": "vty-crossplatform",
+        "rev": "50c826578ecbaba58cada1292c78c16a120d3d7a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jtdaugherty",
+        "repo": "vty-crossplatform",
+        "type": "github"
+      }
+    },
+    "vty-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791763588,
+        "narHash": "sha256-R1vFZ+ZbQlmvT/4ytiER/KFLErETmsvggsKfxo5eW3k=",
+        "owner": "jtdaugherty",
+        "repo": "vty",
+        "rev": "b1772f5c4ff55e98682ec116b592d16a13405194",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jtdaugherty",
+        "repo": "vty",
+        "type": "github"
+      }
+    },
+    "vty-unix-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791763415,
+        "narHash": "sha256-BlLSpQBj98jxXWghWprFEaa5EBcgwOYwmi4U4J2jxhc=",
+        "owner": "jtdaugherty",
+        "repo": "vty-unix",
+        "rev": "39a2a5db120e130d4ae06ea55cb6c5951154b6c2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jtdaugherty",
+        "repo": "vty-unix",
+        "type": "github"
       }
     }
   },
