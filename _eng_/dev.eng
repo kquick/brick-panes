@@ -34,19 +34,46 @@ dev
     nixbuild
       Uses nix to build with current GHC versions
         in dir = {TopDir}
-        exec = nix build --no-link .#brick-panes.ghc912
+        exec = nix build --no-link .#brick-panes.ghc910 .#brick-panes.ghc912
+    nixbuild:recent
+      Uses nix to build with current GHC versions
+        in dir = {TopDir}
+        exec = nix build --no-link .#brick-panes.ghc910
     nixbuild:old
       Uses nix to build with old GHC versions
         in dir = {TopDir}
-        exec =
-          nix build --no-link --override-input nixpkgs github:nixos/nixpkgs/25.05 $(
-           for X in 810 90 92 ; do echo ".#brick-panes.ghc$X"; done)
-    bp:nixbuild:recent
-      Uses nix to build with old GHC versions
-        in dir = {TopDir}
-        exec =
-          nix build --no-link $(for X in 94 96 98 910 912; do echo ".#brick-panes.ghc$X"; done)
+        exec = |
+          set -e
+          nix build --no-link --override-input nixpkgs github:nixos/nixpkgs/25.05 $(for X in 810 90 92 ; do echo ".#brick-panes.ghc$X"; done)
+          nix build --no-link $(for X in 94 96 98; do echo ".#brick-panes.ghc$X"; done)
+
     nixbuild:all
       Uses nix to build with all supported GHC versions
-        needs = nixbuild nixbuild:old nixbuild:recent
+        needs = nixbuild nixbuild:recent
         exec = echo All nix builds completed
+        note =
+
+          Does not currently build nixbuild:old.  With the recent update of
+          brick 3.0, there is a minimum requirement on 'text' of 2.1.2, which
+          is a boot library baseline of GHC 9.10.2.
+
+          The brick CI build is able to verify back through 9.0 by overriding
+          the boot library version.
+
+          Technically, there is no reason that brick-panes cannot support a
+          similar range, but since all the non-explicit haskell libraries are
+          supplied by nixpkgs, this becomes problematic: to have an explicit
+          override for such a fundamental library as text would have
+          deletorious effects:
+
+            1. invalidate the entire nixpkgs build cache of haskell packages
+
+            2. Require propagation of this override build to not just the
+               dependent packages of brick-panes, but *also* all the _sibling_
+               packages that would be linked with it, thus forcing the override
+               to be specifid for any flake hierarchy using brick-panes.
+
+          The above are problematic enough that nixbuild:old is simply removed
+          from the brick-panes CI and officially verified Haskell support
+          baseline is GHC 9.10.2, athough there is no reason to suspect that
+          older versions will be problematic.
